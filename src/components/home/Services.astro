@@ -12,13 +12,13 @@ const {
 
 const serviceEntries = await getCollection('services');
 
-const services = items.map((slug: any) => {
+const services = items.map((id: any) => {
     const service = serviceEntries.find(
-        (service) => service.data.slug === slug
+        (service) => service.id === id
     );
 
     if (!service) {
-        console.warn(`Service preview not found: ${slug}`);
+        console.warn(`Service preview not found: ${id}`);
     }
 
     return service
@@ -43,23 +43,11 @@ const services = items.map((slug: any) => {
 
             return (
                 <article class="home-services__item">
-                    {service.data.icon_path && (
-                        <img 
-                            src={service.data.icon_path} 
-                            alt=""
-                            aria-hidden="true"
-                        />
-                    )}
 
-                    <h3>{service.data.heading}</h3>
+                    <h3>{service.data.title}</h3>
 
                     <ServiceContent />
-
-                    {service.data.cta && (
-                        <a href={service.data.cta.url}>
-                            {service.data.cta.label}
-                        </a>
-                    )}
+                    
                 </article>
             );
         })}

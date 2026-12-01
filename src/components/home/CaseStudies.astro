@@ -12,32 +12,32 @@ const {
 
 const caseStudyEntries = await getCollection('case-studies');
 
-const projectStories = items.map((slug: any) =>{
+const projectStories = items.map((id: any) =>{
     const projectStory = caseStudyEntries.find(
-        (caseStudy) => caseStudy.data.slug === slug
+        (caseStudy) => caseStudy.id === id
     );
 
     if (!projectStory) {
-        throw new Error(`Case study not found: ${slug}`);
+        throw new Error(`Case study not found: ${id}`);
     }
 
     return projectStory;
 });
 ---
-<section class="home-section home-selected-project-stories" aria-labelledby="home-selected-project-stories-title" id="selected-project-stories">
+<section class="home-section home-case-studies" aria-labelledby="home-case-studies-title" id="case-studies">
     {label && (
         <p class="label">{label}</p>
     )}
 
     {heading && (
-        <h2 id="home-selected-project-stories-title">{heading}</h2>
+        <h2 id="home-case-studies-title">{heading}</h2>
     )}
 
     <Content />
 
-    <div class="home-selected-project-stories__items">
+    <div class="home-case-studies__items">
         {projectStories.map((projectStory: any) => (
-            <article class="home-selected-project-stories__item">
+            <article class="home-case-studies__item">
                 {projectStory.data.preview?.image && (
                     <img 
                         src={projectStory.data.preview.image} 
@@ -51,7 +51,7 @@ const projectStories = items.map((slug: any) =>{
                     <p>{projectStory.data.preview.description}</p>
                 )}
 
-                <a href={`/work/${projectStory.data.slug}/`}>
+                <a href={`/work/${projectStory.id}/`}>
                     View Project
                 </a>
             </article>

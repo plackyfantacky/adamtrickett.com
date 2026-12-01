@@ -45,7 +45,6 @@ const caseStudies = defineCollection({
     }),
     schema: z.object({
         title: z.string(),
-        slug: z.string(),
         client: z.string().optional(),
         studio_agency: z.string().optional(),
         url: z.httpUrl().optional(),
@@ -59,14 +58,13 @@ const caseStudies = defineCollection({
     }),
 });
 
-const projects = defineCollection({
+const moreProjects = defineCollection({
    loader: glob({
-        base: './content/projects',
+        base: './content/more-projects',
         pattern: '**/*.{md,mdx}'
     }),
     schema: z.object({
         title: z.string(),
-        slug: z.string(),
         url: z.httpUrl().optional(),
         studio_agency: z.string().optional(),
         year: z.union([z.string(), z.number()]).optional(),
@@ -78,14 +76,13 @@ const projects = defineCollection({
 
 const services = defineCollection({
     loader: glob({
-        base: './content/previews/services',
+        base: './content/services',
         pattern: '**/*.{md,mdx}'
     }),
     schema: z.object({
-        slug: z.string(),
-        heading: z.string(),
-        icon_path: z.string().optional(),
-        cta: linkSchema.optional(),
+        title: z.string(),
+        description: z.string().optional(),
+        order: z.number().optional()
     }),
 });
 
@@ -93,5 +90,5 @@ export const collections = {
     'homepage': homepage,
     'case-studies': caseStudies,
     'services': services,
-    'projects': projects
+    'more-projects': moreProjects
 };

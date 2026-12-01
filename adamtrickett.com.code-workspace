@@ -2,6 +2,9 @@
     "folders": [
         {
             "path": "."
+        },
+        {
+            "path": "../adamtrickett.com-content"
         }
     ],
     "settings": {

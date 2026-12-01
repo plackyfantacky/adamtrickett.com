@@ -9,7 +9,7 @@ export async function getStaticPaths() {
     return caseStudies.map((caseStudy: CollectionEntry<'case-studies'>) => {
         return {
             params: {
-                slug: caseStudy.data.slug,
+                slug: caseStudy.id,
             },
             props: {
                 caseStudy,

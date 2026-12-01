@@ -10,14 +10,14 @@ import MoreProjects from "../components/home/MoreProjects.astro";
 
 const homepageEntries = await getCollection('homepage');
 
-console.log('Homepage entries:', homepageEntries.length);
+// console.log('Homepage entries:', homepageEntries.length);
 
-console.table(
-    homepageEntries.map(entry => ({
-        id: entry.id,
-        section: entry.data.section
-    }))
-);
+// console.table(
+//     homepageEntries.map(entry => ({
+//         id: entry.id,
+//         section: entry.data.section
+//     }))
+// );
 
 const homepageSections = Object.fromEntries(
     homepageEntries.map((entry) => {
@@ -28,7 +28,7 @@ const homepageSections = Object.fromEntries(
 const hero = homepageSections.hero;
 const intro = homepageSections.intro;
 const services = homepageSections.services;
-const caseStuddies = homepageSections['case-studies'];
+const caseStudies = homepageSections['case-studies'];
 const moreProjects = homepageSections['more-projects'];
 
 const requiredSections = [
@@ -65,7 +65,7 @@ if (missingSections.length > 0) {
             <Hero entry={hero} />
             <Intro entry={intro} />
             <Services entry={services} />
-            <CaseStudies entry={caseStuddies} />
+            <CaseStudies entry={caseStudies} />
             <MoreProjects entry={moreProjects} />
         </main>
 	</body>

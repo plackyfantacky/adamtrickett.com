@@ -2,11 +2,7 @@ export const siteOptions = {
     title: 'Adam Trickett',
     description: '',
     language: 'en-AU',
-    author: 'Adam Trickett',
-    favicon: {
-        svg: '/favicon.svg',
-        ico: '/favicon.ico'
-    }
+    author: 'Adam Trickett'
 };
 
 export const navigation = [

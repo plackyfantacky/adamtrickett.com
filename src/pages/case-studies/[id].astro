@@ -5,23 +5,17 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 export async function getStaticPaths() {
     const caseStudies = await getCollection('case-studies');
 
-    return caseStudies.map((caseStudy: CollectionEntry<'case-studies'>) => {
-        return {
-            params: {
-                slug: caseStudy.id,
-            },
-            props: {
-                caseStudy,
-            },
-        };
-    });
+    return caseStudies.map(caseStudy => ({
+        params: { id: caseStudy.id },
+        props: { caseStudy }
+    }));
 }
 
 const { caseStudy } = Astro.props;
 const { Content } = await render(caseStudy);
 ---
 
-<BaseLayout>
+<BaseLayout title={caseStudy.data.title} description={caseStudy.data.preview?.description}>
     <main>
         <p><a href="/">Back home</a></p>
         <article>
@@ -53,7 +47,7 @@ const { Content } = await render(caseStudy);
                     {caseStudy.data.role && (
                         <>
                             <dt>Role</dt>
-                            <dd>{caseStudy.data.role}</dd>
+                            <dd>{caseStudy.data.role.join(', ')}</dd>
                         </>
                     )}
                     

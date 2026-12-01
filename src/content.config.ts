@@ -63,12 +63,12 @@ const moreProjects = defineCollection({
         base: './content/more-projects',
         pattern: '**/*.{md,mdx}'
     }),
-    schema: z.object({
+    schema: ({ image }) => z.object({
         title: z.string(),
         url: z.httpUrl().optional(),
         studio_agency: z.string().optional(),
         year: z.union([z.string(), z.number()]).optional(),
-        thumbnail: z.string().optional(),
+        thumbnail: image().optional(),
         image: z.string().optional(),
     })
 });

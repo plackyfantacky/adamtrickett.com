@@ -1,7 +1,18 @@
+export const siteOptions = {
+    title: 'Adam Trickett',
+    description: '',
+    language: 'en-AU',
+    author: 'Adam Trickett',
+    favicon: {
+        svg: '/favicon.svg',
+        ico: '/favicon.ico'
+    }
+};
+
 export const navigation = [
     { label: 'Home', url: '/' },
     { label: 'Case Studies', url: '/case-studies/' },
-    { label: 'Capabilities', url: '/capsbilities/' },
+    { label: 'Services', url: '/services/' },
     { label: 'Contact', url: '/contact/' }
 ]
 

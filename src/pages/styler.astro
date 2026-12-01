@@ -1,24 +1,364 @@
 ---
-import '../styles/main.css';
-
-import Header from '../components/Header.astro'
-import Footer from "../components/Footer.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
-<!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-	</head>
-	<body>
-        <Header />
-        <main>
-            <p>style test</p>
-        </main>
-        <Footer />
-	</body>
-</html>
+<BaseLayout>
+    <main>
+        <section>
+            <span aria-hidden="true"> </span>
+            <div>
+                <div>
+                    <h1>Style Guide</h1>
+                </div>
+            </div>
+        </section>
+        <section class="gap-8 py-8">
+            <div>
+                <div class="col-span-6">
+                    <h2 class="half">Typography: headings</h2>
+                </div>
+                <div class="col-span-6">
+                    <div class="half">
+                        <h1>Header 1</h1>
+                        <h2>Header 2</h2>
+                        <h3>Header 3</h3>
+                        <h4>Header 4</h4>
+                        <h5>Header 5</h5>
+                        <h6>Header 6</h6>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <div class="col-span-6">
+                    <h2>Typography: body text</h2>
+                </div>
+                <div class="col-span-6">
+                    <p>
+                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt something something ut labore et dolore magna
+                        aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris I wonder if you will notice this nisi ut aliquip ex ea
+                        commodo consequat. Duis aute irure dolor in reprehenderit pineapple does belong on pizza hashtag fight me in voluptate velit esse cillum
+                        dolore eu fugiat nulla pariatur. Excepteur sint occaecat doe ray me far so laa tee da cupidatat non proident, sunt in culpa qui officia
+                        deserunt mollit anim id est if you read this what are you doing with your life consectetur adipiscing elit.
+                    </p>
+                </div>
+            </div>
+            <div>
+                <div class="col-span-6">
+                    <h2>HTML elements</h2>
+                </div>
+                <div class="col-span-6">
+                    <blockquote>
+                        <p>
+                            Ok fine, I think that's enough of the Lorem Ipsum and its time to add some real text and style this page as if we're trying to
+                            actually read something
+                        </p>
+                    </blockquote>
+                    <blockquote>
+                        <p>
+                            I mean, Lorem Ipsum was a pretty good start and has served its purpose well, but...well its 2024 and I need to make this page look
+                            like its at least had some design applied to it.
+                        </p>
+                        <cite> - the guy who made this style guide </cite>
+                    </blockquote>
+                    <pre><code>const message = 'Hello World!';
+let innerVoice = 'Seriously? You\'re a web developer and that is the only thing you can come up with?';</code></pre>
+                    <pre>
+Hey leave me alone! Its late and I'm tired. How about you try designing you own style guide from scratch on a short deadline and caffeine shortage? Lets see what YOU can come up with.</pre>
+                    <ul>
+                        <li>
+                            Joking aside, let me talk honestly about some issues I'm having with this process.
+                            <ul>
+                                <li>
+                                    WordPress has a dedicated List block
+                                    <ul>
+                                        <li>
+                                            It also has List Item blocks as well (which sort of makes sense).
+                                            <ul>
+                                                <li>
+                                                    Anyway I've been playing around with them for a while
+                                                    <ul>
+                                                        <li>
+                                                            Honestly, I'm not really a fan of the default implementation
+                                                            <ul>
+                                                                <li>
+                                                                    I'm able to get by with it without spending too much time on it
+                                                                    <ul>
+                                                                        <li>
+                                                                            But I'm finding the drag-n-drop a bit sub-par to other approaches
+                                                                            <ul>
+                                                                                <li>Like, even the legacy wp_nav_menu or 'widget' editor is better</li>
+                                                                            </ul>
+                                                                        </li>
+                                                                    </ul>
+                                                                </li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <ol>
+                        <li>
+                            To make matters worse, I've tried (here) to do a nested ordered list
+                            <ul>
+                                <li>
+                                    Spoiler alert, this did not go well
+                                    <ul>
+                                        <li>
+                                            When you attempt to indent or manually drag a List or List Item block
+                                            <ul>
+                                                <li>
+                                                    into a position where it should form another level...
+                                                    <ul>
+                                                        <li>
+                                                            Well it "does" work...sort of, by adding the next level as an unordered list
+                                                            <ul>
+                                                                <li>which I've has to style around with some crazy css hackery.</li>
+                                                            </ul>
+                                                        </li>
+                                                    </ul>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    </ol>
+                    <figure>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Now</th>
+                                    <th>lets</th>
+                                    <th>play</th>
+                                    <th>with</th>
+                                    <th>some</th>
+                                    <th>tables</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>On</td>
+                                    <td>the</td>
+                                    <td>plus</td>
+                                    <td>side</td>
+                                    <td>I</td>
+                                    <td>do</td>
+                                </tr>
+                                <tr>
+                                    <td>kind</td>
+                                    <td>of</td>
+                                    <td>like</td>
+                                    <td>the</td>
+                                    <td>table</td>
+                                    <td>block.</td>
+                                </tr>
+                                <tr>
+                                    <td>It</td>
+                                    <td>seems</td>
+                                    <td>to</td>
+                                    <td>behave</td>
+                                    <td>ok</td>
+                                    <td>when</td>
+                                </tr>
+                                <tr>
+                                    <td>editing</td>
+                                    <td>its</td>
+                                    <td>contents.</td>
+                                    <td>Don't</td>
+                                    <td>get</td>
+                                    <td>me</td>
+                                </tr>
+                                <tr>
+                                    <td>wrong,</td>
+                                    <td>it's</td>
+                                    <td>not</td>
+                                    <td>a</td>
+                                    <td>spreadsheet</td>
+                                    <td>replacement</td>
+                                </tr>
+                                <tr>
+                                    <td>but</td>
+                                    <td>it'll</td>
+                                    <td>get</td>
+                                    <td>the</td>
+                                    <td>job</td>
+                                    <td>done.</td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td>All</td>
+                                    <td>in</td>
+                                    <td>all,</td>
+                                    <td>not</td>
+                                    <td>too</td>
+                                    <td>bad.</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <figcaption>And here is a table caption. Like as if I would ever use one though.</figcaption>
+                    </figure>
+                    <figure>
+                        <blockquote>
+                            <p>
+                                Oh, a pullquote block? What are these used for anyway? And how are they different to a block quote? I honestly don't know if I
+                                ever used this block specifically, nor would I likely know if I ever will.
+                                <br />
+                                Maybe we need to bring back the marquee tag and table layouts...
+                            </p>
+                            <cite> ...said no-one ever. </cite>
+                        </blockquote>
+                    </figure>
+                    <details>
+                        <summary>Ah, the humble details block...</summary>
+                        <p>
+                            Who doesn't love a well used and abused HTML tag that spends most of it existence being styled into something completely unrelated
+                            (I'm looking at you, mega menus) to its original intended purpose, which was for disclosing additional information or content.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <section>
+            <span aria-hidden="true"> </span>
+            <div style="background-position: 50% 50%; background-image: url(https://ariom.id.au/wp-content/uploads/2024/06/image.webp)"></div>
+            <div>
+                <div>
+                    <p>Who knows what we'll find...</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <div>
+                <p>group</p>
+            </div>
+            <div>
+                <p>row</p>
+                <p>row</p>
+            </div>
+            <div>
+                <p>stack</p>
+            </div>
+            <div>
+                <p>group (block do not use inner width)</p>
+            </div>
+            <section>
+                <div>
+                    <p>group item 1</p>
+                    <p>group item 2</p>
+                    <p>group item 3</p>
+                    <p>group item 4</p>
+                </div>
+            </section>
+            <div>
+                <p>row</p>
+                <p>row</p>
+            </div>
+            <div>
+                <p>row</p>
+                <p>row</p>
+            </div>
+            <div>
+                <p>stack</p>
+                <p>stack</p>
+            </div>
+            <div>
+                <div>
+                    <p>1 Column</p>
+                </div>
+            </div>
+            <div>
+                <div>
+                    <p>2 Columns</p>
+                </div>
+                <div>
+                    <p>2 Columns</p>
+                </div>
+            </div>
+            <div>
+                <div>
+                    <p>3 Columns</p>
+                </div>
+                <div>
+                    <p>3 Columns</p>
+                </div>
+                <div>
+                    <p>3 Columns</p>
+                </div>
+            </div>
+            <div>
+                <div>
+                    <p>4 Columns</p>
+                </div>
+                <div>
+                    <p>4 Columns</p>
+                </div>
+                <div>
+                    <p>4 Columns</p>
+                </div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+            <div>
+                <figure>
+                    <img alt="" src="https://ariom.id.au/wp-content/uploads/2024/06/image.webp" />
+                </figure>
+                <div>
+                    <p>
+                        Lorem ipsum viverra ultricies nulla praesent felis sociosqu interdum, nec suspendisse faucibus suscipit nunc est massa, euismod hac eros
+                        accumsan sed nunc fringilla. Litora urna adipiscing curae primis vivamus pretium aenean curabitur sapien nunc, sollicitudin rutrum sem
+                        nullam aliquet donec ligula justo.
+                    </p>
+                    <p>
+                        Dolor ad aenean lobortis dapibus vel himenaeos, fames potenti sollicitudin massa rhoncus est sodales, lorem sem neque curabitur laoreet.
+                        Ultricies morbi senectus elementum porttitor rutrum tellus blandit ultrices, nibh nisl luctus tristique litora blandit etiam, varius
+                        faucibus sollicitudin a diam class viverra.
+                    </p>
+                    <p>
+                        Bibendum purus praesent morbi ac a dapibus semper nam tempus, vehicula orci imperdiet consequat semper scelerisque et sem magna, proin
+                        vel iaculis fermentum turpis elementum amet molestie.
+                    </p>
+                    <p>
+                        Himenaeos interdum malesuada viverra auctor dictumst fermentum eu mattis, lacinia tempor laoreet arcu dictum porttitor nunc, auctor
+                        rhoncus sollicitudin tempor amet ligula a. Eros conubia aliquam morbi gravida aliquam porttitor suscipit sed eget, maecenas vestibulum
+                        quis diam senectus elit risus litora, mi in eros purus metus primis interdum feugiat.
+                    </p>
+                </div>
+            </div>
+            <div>
+                <div>
+                    <p>
+                        Lorem ipsum viverra ultricies nulla praesent felis sociosqu interdum, nec suspendisse faucibus suscipit nunc est massa, euismod hac eros
+                        accumsan sed nunc fringilla. Litora urna adipiscing curae primis vivamus pretium aenean curabitur sapien nunc, sollicitudin rutrum sem
+                        nullam aliquet donec ligula justo.
+                    </p>
+                    <p>
+                        Dolor ad aenean lobortis dapibus vel himenaeos, fames potenti sollicitudin massa rhoncus est sodales, lorem sem neque curabitur laoreet.
+                        Ultricies morbi senectus elementum porttitor rutrum tellus blandit ultrices, nibh nisl luctus tristique litora blandit etiam, varius
+                        faucibus sollicitudin a diam class viverra.
+                    </p>
+                    <p>
+                        Bibendum purus praesent morbi ac a dapibus semper nam tempus, vehicula orci imperdiet consequat semper scelerisque et sem magna, proin
+                        vel iaculis fermentum turpis elementum amet molestie. Himenaeos interdum malesuada viverra auctor dictumst fermentum eu mattis, lacinia
+                        tempor laoreet arcu dictum porttitor nunc, auctor rhoncus sollicitudin tempor amet ligula a.
+                    </p>
+                    <p>
+                        Eros conubia aliquam morbi gravida aliquam porttitor suscipit sed eget, maecenas vestibulum quis diam senectus elit risus litora, mi in
+                        eros purus metus primis interdum feugiat.
+                    </p>
+                </div>
+                <figure>
+                    <img alt="" src="https://ariom.id.au/wp-content/uploads/2024/06/image.webp" />
+                </figure>
+            </div>
+        </section>
+    </main>
+</BaseLayout>

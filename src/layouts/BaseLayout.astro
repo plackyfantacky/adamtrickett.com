@@ -1,0 +1,38 @@
+---
+import '../styles/main.css';
+import { siteOptions } from '../site';
+
+import SiteHeader from '../components/Header.astro';
+import SiteFooter from '../components/Footer.astro';
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const { 
+    title = siteOptions.title,
+    description = siteOptions.description
+ } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang={siteOptions.language}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <meta name="description" content={description} />
+        <meta name="author" content={siteOptions.author} />
+        
+        <link rel="icon" type="image/svg+xml" href={siteOptions.favicon.svg} />
+        <link rel="icon" href={siteOptions.favicon.ico} />
+
+        <title>{title}</title>
+    </head>
+    <body>
+        <SiteHeader />
+        <slot />
+        <SiteFooter />
+    </body>
+</html>

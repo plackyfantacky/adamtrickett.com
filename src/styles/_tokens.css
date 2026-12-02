@@ -4,12 +4,12 @@
      * These are available colours, not necessarily active UI tokens. Names from https://names.color.pizza/
      */
 
-    /* Absolute colours */
+    /* @group Absolute colours */
 
     --palette-white: #FFFFFF;
     --palette-black: #000000;
 
-    /* Brand colours — dark to light */
+    /* @group Brand colours — dark to light */
 
     --palette-chocolate-castle: #462805;
     --palette-hamtaro-brown: #AE6E1D;
@@ -19,7 +19,7 @@
     --palette-tuscan: #FFD7A6;
     --palette-blanched-almond: #FFEBD2;
 
-    /* Neutral colours — dark to light */
+    /* @group Neutral colours — dark to light */
 
     --palette-black-sheep: #0E0E0E;
     --palette-inkwell-inception: #1E1E1E;
@@ -30,7 +30,7 @@
     --palette-dim-gray: #676767; /* Lawrence, I did this for you. */
     --palette-black-mana: #848484;
 
-    /* Warm neutrals — dark to light */
+    /* @group Warm neutrals — dark to light */
 
     --palette-petrified: #8F877C;
     --palette-silver-lining: #B8B0A4;
@@ -40,37 +40,37 @@
     * Active site colours
     */
 
-    /* Backgrounds */
+    /* @group Backgrounds */
 
     --colour-background-primary: var(--palette-black-sheep);
     --colour-background-secondary: var(--palette-inkwell-inception);
     --colour-background-raised: var(--palette-nero);
     --colour-background-soft: var(--palette-the-end);
 
-    /* Text */
+    /* @group Text */
 
     --colour-text-primary: var(--palette-cotton-field);
     --colour-text-secondary: var(--palette-silver-lining);
     --colour-text-muted: var(--palette-petrified);
     --colour-text-inverse: var(--palette-black-sheep);
 
-    /* Brand */
+    /* @group Brand */
 
     --colour-brand-primary: var(--palette-carona);
     --colour-brand-secondary: var(--palette-hamtaro-brown);
 
-    /* Interactive elements */
+    /* @group Interactive elements */
 
     --colour-link: var(--palette-carona);
     --colour-link-hover: var(--palette-torchlight);
     --colour-focus: var(--palette-carona);
 
-    /* Borders */
+    /* @group Borders */
 
     --colour-border-default: var(--palette-jet);
     --colour-border-strong: var(--palette-dim-gray);
 
-    /* Forms */
+    /* @group Forms */
 
     --colour-forms-background: var(--palette-nero);
     --colour-forms-border: var(--palette-dim-gray);

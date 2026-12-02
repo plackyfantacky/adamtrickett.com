@@ -2,8 +2,158 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
+<script>
+    import type { lazy } from "astro:schema";
+import tokensSource from "../styles/_tokens.css?raw";
+
+    console.log(tokensSource);
+
+    renderSwatches("--palette-", "#palette-swatches");
+    renderSwatches("--colour-", "#colour-swatches");
+
+    function getTokens(prefix: string) {
+        const styles = getComputedStyle(document.documentElement);
+        const names = new Set<string>();
+
+        for (const stylesheet of document.styleSheets) {
+            for (const rule of stylesheet.cssRules) {
+                if (!(rule instanceof CSSStyleRule)) continue;
+                if (rule.selectorText !== ":root") continue;
+
+                for (const name of rule.style) {
+                    if (name.startsWith(prefix)) {
+                        names.add(name);
+                    }
+                }
+            }
+        }
+
+        return Array.from(names).map((name) => ({
+            name,
+            value: styles.getPropertyValue(name).trim(),
+        }));
+    }
+
+    function renderSwatches(prefix: string, selector: string) {
+        const container = document.querySelector(selector);
+        const groupTemplate = document.querySelector<HTMLTemplateElement>('#swatch-group-template');
+        const swatchTemplate = document.querySelector<HTMLTemplateElement>('#swatch-template');
+
+        if (!container || !groupTemplate || !swatchTemplate) return;
+
+        const styles = getComputedStyle(document.documentElement);
+        const groups = getTokenGroups(prefix);
+
+        for (const [groupName, names] of groups) {
+            const group = groupTemplate.content.cloneNode(true) as DocumentFragment;
+
+            const heading = group.querySelector('.swatch-group-heading');
+            const grid = group.querySelector('.swatch-grid');
+
+            if (heading) heading.textContent = groupName;
+            if (!grid) continue;
+
+            for (const name of names) {
+                const swatch = swatchTemplate.content.cloneNode(true) as DocumentFragment;
+
+                const preview = swatch.querySelector<HTMLElement>(".swatch-preview");
+                const label = swatch.querySelector(".swatch-name");
+                const hex = swatch.querySelector(".swatch-value");
+
+                const value = styles.getPropertyValue(name).trim();
+
+                if (preview) preview.style.backgroundColor = `var(${name})`;
+                if (label) label.textContent = name.replace(prefix, "");
+                if (hex) hex.textContent = value.toUpperCase();
+                
+                grid.append(swatch);
+            }
+            container.append(group);
+        }
+    }
+
+    function getTokenGroups(prefix: string) {
+        const groups = new Map<string, string[]>();
+        let currentGroup = "Ungrouped";
+
+        for (const line of tokensSource.split("\n")) {
+            const group = line.match(/\/\*\s*@group\s+(.+?)\s*\*\//);
+
+            if (group) {
+                currentGroup = group[1];
+                continue;
+            }
+
+            const property = line.match(/^\s*(--[\w-]+)\s*:/);
+            if (!property || !property[1].startsWith(prefix)) continue;
+            if (!groups.has(currentGroup)) {
+                groups.set(currentGroup, []);
+            }
+
+            groups.get(currentGroup)?.push(property[1]);
+        }
+
+        return groups;
+    }
+
+    console.log(getTokenGroups("--palette-"));
+    console.log(getTokenGroups("--colour-"));
+</script>
+
+<style>
+    .swatch-groups {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-md);
+        margin-block: var(--space-sm);
+    }
+
+    .swatch-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+        gap: var(--space-sm);
+        margin-block: var(--space-sm);
+    }
+
+    .swatch {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2xs);
+        min-width: 0;
+    }
+
+    .swatch-preview {
+        aspect-ratio: 2 / 1;
+        border: 1px solid var(--colour-border-default);
+        border-radius: var(--radius-medium);
+    }
+
+    .swatch-name {
+        font-weight: var(--font-weight-medium);
+    }
+
+    .swatch-value {
+        color: var(--colour-text-muted);
+        font-size: var(--font-size-small);
+    }
+</style>
+
 <BaseLayout>
     <main>
+        <template id="swatch-template">
+            <div class="swatch">
+                <div class="swatch-preview"></div>
+                <div class="swatch-name"></div>
+                <div class="swatch-value"></div>
+            </div>
+        </template>
+        <template id="swatch-group-template">
+            <div class="swatch-group">
+                <h3 class="swatch-group-heading"></h3>
+                <div class="swatch-grid"></div>
+            </div>
+        </template>
+        
         <section>
             <span aria-hidden="true"> </span>
             <div>
@@ -12,6 +162,17 @@ import BaseLayout from "../layouts/BaseLayout.astro";
                 </div>
             </div>
         </section>
+        
+        <section class="styler-section">
+            <h2>Colour palette</h2>
+            <div id="palette-swatches" class="swatch-groups"></div>
+        </section>
+
+        <section class="styler-section">
+            <h2>Semantic colours</h2>
+            <div id="colour-swatches" class="swatch-groups"></div>
+        </section>
+
         <section class="gap-8 py-8">
             <div>
                 <div class="col-span-6">

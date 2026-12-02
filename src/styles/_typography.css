@@ -23,12 +23,24 @@ h6 {
     color: var(--colour-text-primary);
 }
 
-h1 { font-size: var(--font-size-h1); }
-h2 { font-size: var(--font-size-h2); }
-h3 { font-size: var(--font-size-h3); }
-h4 { font-size: var(--font-size-h4); }
-h5 { font-size: var(--font-size-h5); }
-h6 { font-size: var(--font-size-h6); }
+h1 {
+    font-size: var(--font-size-h1);
+}
+h2 {
+    font-size: var(--font-size-h2);
+}
+h3 {
+    font-size: var(--font-size-h3);
+}
+h4 {
+    font-size: var(--font-size-h4);
+}
+h5 {
+    font-size: var(--font-size-h5);
+}
+h6 {
+    font-size: var(--font-size-h6);
+}
 
 p {
     max-width: var(--reading-width);
@@ -36,4 +48,367 @@ p {
     font-size: var(--font-size-body);
     line-height: var(--line-height-body);
     color: var(--colour-text-secondary);
+}
+
+.prose {
+    max-width: var(--reading-width);
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        margin-block-start: 1.5em;
+        margin-block-end: 0.5em;
+    }
+
+    p {
+        margin-block: 0 1em;
+    }
+
+    > :first-child {
+        margin-block-start: 0;
+    }
+
+    > :last-child {
+        margin-block-end: 0;
+    }
+
+    ul,
+    ol {
+        margin-block: var(--space-sm);
+        padding-inline-start: var(--space-md);
+        color: var(--colour-text-secondary);
+
+        li {
+            margin-block: var(--space-2xs);
+
+            &::marker {
+                color: var(--colour-brand-primary);
+            }
+        }
+
+        ul,
+        ol {
+            margin-block: var(--space-xs);
+        }
+    }
+
+    ul {
+        list-style-type: shapes-1;
+    }
+    ul ul {
+        list-style-type: shapes-2;
+    }
+    ul ul ul {
+        list-style-type: shapes-3;
+    }
+    ul ul ul ul {
+        list-style-type: shapes-4;
+    }
+    ul ul ul ul ul {
+        list-style-type: shapes-5;
+    }
+    ul ul ul ul ul ul {
+        list-style-type: shapes-6;
+    }
+    ul ul ul ul ul ul ul {
+        list-style-type: shapes-7;
+    }
+    ul ul ul ul ul ul ul ul {
+        list-style-type: shapes-8;
+    }
+
+    ol {
+        list-style-type: decimal;
+    }
+    ol ol {
+        list-style-type: lower-alpha;
+    }
+    ol ol ol {
+        list-style-type: lower-roman;
+    }
+    ol ol ol ol {
+        list-style-type: parenthesised-decimal;
+    }
+    ol ol ol ol ol {
+        list-style-type: parenthesised-alpha;
+    }
+    ol ol ol ol ol ol {
+        list-style-type: parenthesised-roman;
+    }
+    ol ol ol ol ol ol ol {
+        list-style-type: upper-alpha;
+    }
+    ol ol ol ol ol ol ol ol {
+        list-style-type: upper-roman;
+    }
+
+    ol {
+        list-style-type: bracket-decimal;
+    }
+
+    blockquote {
+        border-inline-start: 3px solid var(--colour-brand-primary);
+        margin-block: var(--space-md);
+        margin-inline: 0;
+        padding-block: var(--space-xs);
+        padding-inline: var(--space-sm);
+
+        p {
+            color: var(--colour-text-primary);
+            font-style: italic;
+
+            &:last-child {
+                margin-block-end: 0;
+            }
+        }
+
+        cite {
+            color: var(--colour-text-muted);
+            display: block;
+            font-size: var(--font-size-small);
+            font-style: normal;
+            margin-block-start: var(--space-xs);
+        }
+    }
+
+    table {
+        border-collapse: collapse;
+        font-size: var(--font-size-body);
+        margin-block: var(--space-md);
+        text-align: start;
+        width: 100%;
+    }
+
+    th,
+    td {
+        border-bottom: 1px solid var(--colour-border-default);
+        padding: var(--space-xs) var(--space-sm);
+        text-align: start;
+        vertical-align: top;
+    }
+
+    thead {
+        background-color: var(--colour-background-raised);
+        color: var(--colour-text-primary);
+
+        th {
+            border-bottom: 2px solid var(--colour-brand-primary);
+            font-weight: var(--font-weight-semibold);
+        }
+    }
+
+    tbody {
+        color: var(--colour-text-secondary);
+
+        tr:nth-child(even) {
+            background-color: var(--colour-background-secondary);
+        }
+    }
+
+    tfoot {
+        background-color: var(--colour-background-raised);
+        color: var(--colour-text-primary);
+        font-weight: var(--font-weight-medium);
+
+        td,
+        th {
+            border-top: 2px solid var(--colour-border-strong);
+            border-bottom: 0;
+        }
+    }
+
+    caption {
+        caption-side: bottom;
+        color: var(--colour-text-muted);
+        font-size: var(--font-size-small);
+        padding-block: var(--space-xs);
+        text-align: start;
+    }
+
+    figure {
+        margin-block: var(--space-md);
+        margin-inline: 0;
+        max-width: 100%;
+
+        img {
+            display: block;
+            height: auto;
+            max-width: 100%;
+        }
+    }
+
+    figcaption {
+        color: var(--colour-text-muted);
+        font-size: var(--font-size-small);
+        margin-block-start: var(--space-xs);
+        text-align: start;
+    }
+
+    figure:has(> table) {
+        overflow-x: auto;
+
+        table {
+            margin-block: 0;
+        }
+    }
+
+    code {
+        background-color: var(--colour-background-raised);
+        border: 1px solid var(--colour-border-default);
+        border-radius: 0.25em;
+        color: var(--colour-highlight, var(--palette-torchlight));
+        font-family: var(--font-mono);
+        font-size: 0.875em;
+        padding: 0.1em 0.3em;
+        overflow-wrap: anywhere;
+    }
+
+    pre {
+        background-color: var(--colour-background-secondary);
+        border: 1px solid var(--colour-border-default);
+        border-radius: var(--radius-medium);
+        color: var(--colour-text-primary);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-small);
+        line-height: var(--line-height-body);
+        margin-block: var(--space-md);
+        max-width: 100%;
+        overflow-x: auto;
+        padding: var(--space-sm);
+
+        code {
+            background-color: transparent;
+            border: 0;
+            border-radius: 0;
+            color: inherit;
+            font-size: inherit;
+            padding: 0;
+            overflow-wrap: normal;
+        }
+    }
+}
+
+hr {
+    border: 0;
+    border-block-start: 1px solid var(--colour-border-default);
+    margin-block: var(--space-lg);
+}
+
+code,
+pre,
+kbd,
+samp {
+    font-family: var(--font-mono);
+}
+
+dl {
+    margin-block: var(--space-sm);
+}
+
+dt {
+    color: var(--colour-text-primary);
+    font-weight: var(--font-weight-semibold);
+}
+
+dd {
+    color: var(--colour-text-secondary);
+    margin-inline-start: 0;
+    margin-block-end: var(--space-sm);
+}
+
+details {
+    background-color: var(--colour-background-secondary);
+    border: 1px solid var(--colour-border-default);
+    border-radius: var(--radius-medium);
+    margin-block: var(--space-sm);
+    padding: var(--space-sm);
+}
+
+summary {
+    color: var(--colour-text-primary);
+    cursor: pointer;
+    font-weight: var(--font-weight-medium);
+
+    &::marker {
+        color: var(--colour-brand-primary);
+    }
+
+    &:hover {
+        color: var(--colour-link-hover);
+    }
+}
+
+details[open] {
+    summary {
+        margin-block-end: var(--space-sm);
+    }
+}
+
+@counter-style shapes-1 {
+    system: cyclic;
+    symbols: "□";
+    suffix: " ";
+}
+
+@counter-style shapes-2 {
+    system: cyclic;
+    symbols: "◆";
+    suffix: " ";
+}
+
+@counter-style shapes-3 {
+    system: cyclic;
+    symbols: "◇";
+    suffix: " ";
+}
+
+@counter-style shapes-4 {
+    system: cyclic;
+    symbols: "●";
+    suffix: " ";
+}
+
+@counter-style shapes-5 {
+    system: cyclic;
+    symbols: "○";
+    suffix: " ";
+}
+
+@counter-style shapes-6 {
+    system: cyclic;
+    symbols: "◦";
+    suffix: " ";
+}
+
+@counter-style shapes-7 {
+    system: cyclic;
+    symbols: "▪";
+    suffix: " ";
+}
+
+@counter-style shapes-8 {
+    system: cyclic;
+    symbols: "▫";
+    suffix: " ";
+}
+
+@counter-style parenthesised-decimal {
+    system: extends decimal;
+    prefix: "(";
+    suffix: ") ";
+}
+
+@counter-style parenthesised-alpha {
+    system: extends lower-alpha;
+    prefix: "(";
+    suffix: ") ";
+}
+
+@counter-style parenthesised-roman {
+    system: extends lower-roman;
+    prefix: "(";
+    suffix: ") ";
 }

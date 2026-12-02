@@ -1,168 +1,18 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import "../styles/styler.css";
 ---
 
-<script>
-    import type { lazy } from "astro:schema";
-import tokensSource from "../styles/_tokens.css?raw";
+<script src="../scripts/styler.ts"></script>
 
-    console.log(tokensSource);
+<BaseLayout title="Style Guide">
+    <!-- prettier-ignore -->
+    <main class="container styler">
+        <header class="styler-header">
+            <h1>Style Guide</h1>
+            <p>A reference for design tokens, typography and interface components.</p>
+        </header>
 
-    renderSwatches("--palette-", "#palette-swatches");
-    renderSwatches("--colour-", "#colour-swatches");
-
-    function getTokens(prefix: string) {
-        const styles = getComputedStyle(document.documentElement);
-        const names = new Set<string>();
-
-        for (const stylesheet of document.styleSheets) {
-            for (const rule of stylesheet.cssRules) {
-                if (!(rule instanceof CSSStyleRule)) continue;
-                if (rule.selectorText !== ":root") continue;
-
-                for (const name of rule.style) {
-                    if (name.startsWith(prefix)) {
-                        names.add(name);
-                    }
-                }
-            }
-        }
-
-        return Array.from(names).map((name) => ({
-            name,
-            value: styles.getPropertyValue(name).trim(),
-        }));
-    }
-
-    function renderSwatches(prefix: string, selector: string) {
-        const container = document.querySelector(selector);
-        const groupTemplate = document.querySelector<HTMLTemplateElement>('#swatch-group-template');
-        const swatchTemplate = document.querySelector<HTMLTemplateElement>('#swatch-template');
-
-        if (!container || !groupTemplate || !swatchTemplate) return;
-
-        const styles = getComputedStyle(document.documentElement);
-        const groups = getTokenGroups(prefix);
-
-        for (const [groupName, names] of groups) {
-            const group = groupTemplate.content.cloneNode(true) as DocumentFragment;
-
-            const heading = group.querySelector('.swatch-group-heading');
-            const grid = group.querySelector('.swatch-grid');
-
-            if (heading) heading.textContent = groupName;
-            if (!grid) continue;
-
-            for (const name of names) {
-                const swatch = swatchTemplate.content.cloneNode(true) as DocumentFragment;
-
-                const preview = swatch.querySelector<HTMLElement>(".swatch-preview");
-                const label = swatch.querySelector(".swatch-name");
-                const hex = swatch.querySelector(".swatch-value");
-
-                const value = styles.getPropertyValue(name).trim();
-
-                if (preview) preview.style.backgroundColor = `var(${name})`;
-                if (label) label.textContent = name.replace(prefix, "");
-                if (hex) hex.textContent = value.toUpperCase();
-                
-                grid.append(swatch);
-            }
-            container.append(group);
-        }
-    }
-
-    function getTokenGroups(prefix: string) {
-        const groups = new Map<string, string[]>();
-        let currentGroup = "Ungrouped";
-
-        for (const line of tokensSource.split("\n")) {
-            const group = line.match(/\/\*\s*@group\s+(.+?)\s*\*\//);
-
-            if (group) {
-                currentGroup = group[1];
-                continue;
-            }
-
-            const property = line.match(/^\s*(--[\w-]+)\s*:/);
-            if (!property || !property[1].startsWith(prefix)) continue;
-            if (!groups.has(currentGroup)) {
-                groups.set(currentGroup, []);
-            }
-
-            groups.get(currentGroup)?.push(property[1]);
-        }
-
-        return groups;
-    }
-
-    console.log(getTokenGroups("--palette-"));
-    console.log(getTokenGroups("--colour-"));
-</script>
-
-<style>
-    .swatch-groups {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-md);
-        margin-block: var(--space-sm);
-    }
-
-    .swatch-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
-        gap: var(--space-sm);
-        margin-block: var(--space-sm);
-    }
-
-    .swatch {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2xs);
-        min-width: 0;
-    }
-
-    .swatch-preview {
-        aspect-ratio: 2 / 1;
-        border: 1px solid var(--colour-border-default);
-        border-radius: var(--radius-medium);
-    }
-
-    .swatch-name {
-        font-weight: var(--font-weight-medium);
-    }
-
-    .swatch-value {
-        color: var(--colour-text-muted);
-        font-size: var(--font-size-small);
-    }
-</style>
-
-<BaseLayout>
-    <main>
-        <template id="swatch-template">
-            <div class="swatch">
-                <div class="swatch-preview"></div>
-                <div class="swatch-name"></div>
-                <div class="swatch-value"></div>
-            </div>
-        </template>
-        <template id="swatch-group-template">
-            <div class="swatch-group">
-                <h3 class="swatch-group-heading"></h3>
-                <div class="swatch-grid"></div>
-            </div>
-        </template>
-        
-        <section>
-            <span aria-hidden="true"> </span>
-            <div>
-                <div>
-                    <h1>Style Guide</h1>
-                </div>
-            </div>
-        </section>
-        
         <section class="styler-section">
             <h2>Colour palette</h2>
             <div id="palette-swatches" class="swatch-groups"></div>
@@ -173,353 +23,282 @@ import tokensSource from "../styles/_tokens.css?raw";
             <div id="colour-swatches" class="swatch-groups"></div>
         </section>
 
-        <section class="gap-8 py-8">
+        <section class="styler-section">
+            <h2>Typography</h2>
+
             <div>
-                <div class="col-span-6">
-                    <h2 class="half">Typography: headings</h2>
-                </div>
-                <div class="col-span-6">
-                    <div class="half">
-                        <h1>Header 1</h1>
-                        <h2>Header 2</h2>
-                        <h3>Header 3</h3>
-                        <h4>Header 4</h4>
-                        <h5>Header 5</h5>
-                        <h6>Header 6</h6>
-                    </div>
-                </div>
+                <h3>Type scale</h3>
+                <div id="type-scale" class="type-scale"></div>
             </div>
+
             <div>
-                <div class="col-span-6">
-                    <h2>Typography: body text</h2>
-                </div>
-                <div class="col-span-6">
-                    <p>
-                        Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt something something ut labore et dolore magna
-                        aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris I wonder if you will notice this nisi ut aliquip ex ea
-                        commodo consequat. Duis aute irure dolor in reprehenderit pineapple does belong on pizza hashtag fight me in voluptate velit esse cillum
-                        dolore eu fugiat nulla pariatur. Excepteur sint occaecat doe ray me far so laa tee da cupidatat non proident, sunt in culpa qui officia
-                        deserunt mollit anim id est if you read this what are you doing with your life consectetur adipiscing elit.
-                    </p>
-                </div>
+                <h3>Font weights</h3>
+                <div id="font-weights" class="font-weights"></div>
             </div>
-            <div>
-                <div class="col-span-6">
-                    <h2>HTML elements</h2>
-                </div>
-                <div class="col-span-6">
-                    <blockquote>
-                        <p>
-                            Ok fine, I think that's enough of the Lorem Ipsum and its time to add some real text and style this page as if we're trying to
-                            actually read something
-                        </p>
-                    </blockquote>
-                    <blockquote>
-                        <p>
-                            I mean, Lorem Ipsum was a pretty good start and has served its purpose well, but...well its 2024 and I need to make this page look
-                            like its at least had some design applied to it.
-                        </p>
-                        <cite> - the guy who made this style guide </cite>
-                    </blockquote>
-                    <pre><code>const message = 'Hello World!';
+        </section>
+
+        <section class="styler-section">
+            <h2>Editorial typography</h2>
+
+            
+            <article class="reading-width prose">
+                <h1>Design and development</h1>
+
+                <p>Combining visual design, technical development and interactive experiences to create meaningful digital experiences.</p>
+
+                <h2>Approach and methodology</h2>
+
+                <p>Every project presents its own challenges. Understanding the requirements and constraints helps inform the design and development process.</p>
+
+                <p>This paragraph demonstrates <strong>strong emphasis</strong>, <em>italic text</em>, <a href="#typography">an inline hyperlink</a> and{" "}
+                    <code>inline code</code>.</p>
+
+                <h3>Technical considerations</h3>
+
+                <p>Performance, accessibility and maintainability are important considerations throughout development.</p>
+
+                <h4>Implementation details</h4>
+
+                <p>Smaller headings help organise more detailed content without disrupting the overall reading experience.</p>
+
+                <h5>Additional information</h5>
+
+                <p>Supporting information and technical observations.</p>
+
+                <h6>Further notes</h6>
+
+                <p>Additional details where necessary.</p>
+            </article>
+        </section>
+
+        <section class="styler-section">
+            <article class="reading-width prose">
+                <h2>HTML elements</h2>
+                <blockquote>
+                    <p>Ok fine, at least its not the usual Lorem Ipsum and that I've been trying to add some real text and style this page as if there is
+                        something to actually read</p>
+                </blockquote>
+                <blockquote>
+                    <p>I mean, Lorem Ipsum was a pretty good start and has served its purpose well, but...well its <del>2024</del> <ins>nearly 2026!</ins> and 
+                        I need to make this page look like its at least had some design applied to it.</p>
+                    <cite> - the guy who made this style guide </cite>
+                </blockquote>
+                <figure>
+                    <img alt="" src="https://picsum.photos/id/431/800/200.webp" />
+                    <figcaption>I need more of this...</figcaption>
+                </figure>
+                <pre><code>const message = 'Hello World!';
 let innerVoice = 'Seriously? You\'re a web developer and that is the only thing you can come up with?';</code></pre>
-                    <pre>
+                <pre>
 Hey leave me alone! Its late and I'm tired. How about you try designing you own style guide from scratch on a short deadline and caffeine shortage? Lets see what YOU can come up with.</pre>
-                    <ul>
-                        <li>
-                            Joking aside, let me talk honestly about some issues I'm having with this process.
-                            <ul>
-                                <li>
-                                    WordPress has a dedicated List block
-                                    <ul>
-                                        <li>
-                                            It also has List Item blocks as well (which sort of makes sense).
-                                            <ul>
-                                                <li>
-                                                    Anyway I've been playing around with them for a while
-                                                    <ul>
-                                                        <li>
-                                                            Honestly, I'm not really a fan of the default implementation
-                                                            <ul>
-                                                                <li>
-                                                                    I'm able to get by with it without spending too much time on it
-                                                                    <ul>
-                                                                        <li>
-                                                                            But I'm finding the drag-n-drop a bit sub-par to other approaches
-                                                                            <ul>
-                                                                                <li>Like, even the legacy wp_nav_menu or 'widget' editor is better</li>
-                                                                            </ul>
-                                                                        </li>
-                                                                    </ul>
-                                                                </li>
-                                                            </ul>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                    </ul>
-                    <ol>
-                        <li>
-                            To make matters worse, I've tried (here) to do a nested ordered list
-                            <ul>
-                                <li>
-                                    Spoiler alert, this did not go well
-                                    <ul>
-                                        <li>
-                                            When you attempt to indent or manually drag a List or List Item block
-                                            <ul>
-                                                <li>
-                                                    into a position where it should form another level...
-                                                    <ul>
-                                                        <li>
-                                                            Well it "does" work...sort of, by adding the next level as an unordered list
-                                                            <ul>
-                                                                <li>which I've has to style around with some crazy css hackery.</li>
-                                                            </ul>
-                                                        </li>
-                                                    </ul>
-                                                </li>
-                                            </ul>
-                                        </li>
-                                    </ul>
-                                </li>
-                            </ul>
-                        </li>
-                    </ol>
-                    <figure>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Now</th>
-                                    <th>lets</th>
-                                    <th>play</th>
-                                    <th>with</th>
-                                    <th>some</th>
-                                    <th>tables</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>On</td>
-                                    <td>the</td>
-                                    <td>plus</td>
-                                    <td>side</td>
-                                    <td>I</td>
-                                    <td>do</td>
-                                </tr>
-                                <tr>
-                                    <td>kind</td>
-                                    <td>of</td>
-                                    <td>like</td>
-                                    <td>the</td>
-                                    <td>table</td>
-                                    <td>block.</td>
-                                </tr>
-                                <tr>
-                                    <td>It</td>
-                                    <td>seems</td>
-                                    <td>to</td>
-                                    <td>behave</td>
-                                    <td>ok</td>
-                                    <td>when</td>
-                                </tr>
-                                <tr>
-                                    <td>editing</td>
-                                    <td>its</td>
-                                    <td>contents.</td>
-                                    <td>Don't</td>
-                                    <td>get</td>
-                                    <td>me</td>
-                                </tr>
-                                <tr>
-                                    <td>wrong,</td>
-                                    <td>it's</td>
-                                    <td>not</td>
-                                    <td>a</td>
-                                    <td>spreadsheet</td>
-                                    <td>replacement</td>
-                                </tr>
-                                <tr>
-                                    <td>but</td>
-                                    <td>it'll</td>
-                                    <td>get</td>
-                                    <td>the</td>
-                                    <td>job</td>
-                                    <td>done.</td>
-                                </tr>
-                            </tbody>
-                            <tfoot>
-                                <tr>
-                                    <td>All</td>
-                                    <td>in</td>
-                                    <td>all,</td>
-                                    <td>not</td>
-                                    <td>too</td>
-                                    <td>bad.</td>
-                                </tr>
-                            </tfoot>
-                        </table>
-                        <figcaption>And here is a table caption. Like as if I would ever use one though.</figcaption>
-                    </figure>
-                    <figure>
-                        <blockquote>
-                            <p>
-                                Oh, a pullquote block? What are these used for anyway? And how are they different to a block quote? I honestly don't know if I
-                                ever used this block specifically, nor would I likely know if I ever will.
-                                <br />
-                                Maybe we need to bring back the marquee tag and table layouts...
-                            </p>
-                            <cite> ...said no-one ever. </cite>
-                        </blockquote>
-                    </figure>
-                    <details>
-                        <summary>Ah, the humble details block...</summary>
-                        <p>
-                            Who doesn't love a well used and abused HTML tag that spends most of it existence being styled into something completely unrelated
-                            (I'm looking at you, mega menus) to its original intended purpose, which was for disclosing additional information or content.
+                <ul>
+                    <li>
+                        Every development project starts with a relatively simple idea.
+                        <ul>
+                            <li>
+                                Naturally, that idea needs a little refinement.
+                                <ul>
+                                    <li>
+                                        Which presents an opportunity to improve something else.
+                                        <ul>
+                                            <li>
+                                               Which requires a small architectural change.
+                                                <ul>
+                                                    <li>
+                                                        Which probably deserves its own Git branch.
+                                                        <ul>
+                                                            <li>
+                                                                Which leads to an interesting technical experiment.
+                                                                <ul>
+                                                                    <li>
+                                                                        Which somehow becomes an entirely separate project.
+                                                                        <ul>
+                                                                            <li>And that's how I ended up building a 3D animation toolkit and taking over a year to 
+                                                                                finish my portfolio.</li>
+                                                                        </ul>
+                                                                    </li>
+                                                                </ul>
+                                                            </li>
+                                                        </ul>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                <ol>
+                    <li>
+                        The definitive guide to finishing a personal website.
+                        <ol>
+                            <li>
+                                Establish a realistic set of requirements.
+                                <ol>
+                                    <li>
+                                        Choose an appropriate development framework.
+                                        <ol>
+                                            <li>
+                                                Resist the temptation to build your own framework.
+                                                <ol>
+                                                    <li>
+                                                        Resist the temptation to redesign everything.
+                                                        <ol>
+                                                            <li>
+                                                                Remember that this was supposed to be a portfolio.
+                                                                <ol>
+                                                                    <li>
+                                                                        Actually publish the website.
+                                                                        <ol>
+                                                                            <li>Celebrate by immediately starting another refactor.</li>
+                                                                        </ol>
+                                                                    </li>
+                                                                </ol>
+                                                            </li>
+                                                        </ol>
+                                                    </li>
+                                                </ol>
+                                            </li>
+                                        </ol>
+                                    </li>
+                                </ol>
+                            </li>
+                        </ol>
+                    </li>
+                </ol>
+                <figure>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Now</th>
+                                <th>lets</th>
+                                <th>play</th>
+                                <th>with</th>
+                                <th>some</th>
+                                <th>tables</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>On</td>
+                                <td>the</td>
+                                <td>plus</td>
+                                <td>side</td>
+                                <td>I</td>
+                                <td>do</td>
+                            </tr>
+                            <tr>
+                                <td>kind</td>
+                                <td>of</td>
+                                <td>like</td>
+                                <td>the</td>
+                                <td>table</td>
+                                <td>element.</td>
+                            </tr>
+                            <tr>
+                                <td>It</td>
+                                <td>seems</td>
+                                <td>to</td>
+                                <td>behave</td>
+                                <td>ok</td>
+                                <td>when</td>
+                            </tr>
+                            <tr>
+                                <td>editing</td>
+                                <td>its</td>
+                                <td>contents.</td>
+                                <td>Don't</td>
+                                <td>get</td>
+                                <td>me</td>
+                            </tr>
+                            <tr>
+                                <td>wrong,</td>
+                                <td>it's</td>
+                                <td>not</td>
+                                <td>a</td>
+                                <td>spreadsheet</td>
+                                <td>replacement</td>
+                            </tr>
+                            <tr>
+                                <td>but</td>
+                                <td>it'll</td>
+                                <td>get</td>
+                                <td>the</td>
+                                <td>job</td>
+                                <td>done.</td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <td>All</td>
+                                <td>in</td>
+                                <td>all,</td>
+                                <td>not</td>
+                                <td>too</td>
+                                <td>bad.</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                    <figcaption>And here is a table caption. Like as if I would ever use one though.</figcaption>
+                </figure>
+                <figure>
+                    <blockquote>
+                        <p>Oh, a pullquote block? What are these used for anyway? And how are they different to a block quote? I honestly don't know if I
+                            ever used this block specifically, nor would I likely know if I ever will.
+                            <br />
+                            Maybe we need to bring back the marquee tag and table layouts...
                         </p>
-                    </details>
-                </div>
-            </div>
-        </section>
-        <section>
-            <span aria-hidden="true"> </span>
-            <div style="background-position: 50% 50%; background-image: url(https://ariom.id.au/wp-content/uploads/2024/06/image.webp)"></div>
-            <div>
-                <div>
-                    <p>Who knows what we'll find...</p>
-                </div>
-            </div>
-        </section>
-        <section>
-            <div>
-                <p>group</p>
-            </div>
-            <div>
-                <p>row</p>
-                <p>row</p>
-            </div>
-            <div>
-                <p>stack</p>
-            </div>
-            <div>
-                <p>group (block do not use inner width)</p>
-            </div>
-            <section>
-                <div>
-                    <p>group item 1</p>
-                    <p>group item 2</p>
-                    <p>group item 3</p>
-                    <p>group item 4</p>
-                </div>
-            </section>
-            <div>
-                <p>row</p>
-                <p>row</p>
-            </div>
-            <div>
-                <p>row</p>
-                <p>row</p>
-            </div>
-            <div>
-                <p>stack</p>
-                <p>stack</p>
-            </div>
-            <div>
-                <div>
-                    <p>1 Column</p>
-                </div>
-            </div>
-            <div>
-                <div>
-                    <p>2 Columns</p>
-                </div>
-                <div>
-                    <p>2 Columns</p>
-                </div>
-            </div>
-            <div>
-                <div>
-                    <p>3 Columns</p>
-                </div>
-                <div>
-                    <p>3 Columns</p>
-                </div>
-                <div>
-                    <p>3 Columns</p>
-                </div>
-            </div>
-            <div>
-                <div>
-                    <p>4 Columns</p>
-                </div>
-                <div>
-                    <p>4 Columns</p>
-                </div>
-                <div>
-                    <p>4 Columns</p>
-                </div>
-                <div></div>
-                <div></div>
-                <div></div>
-            </div>
-            <div>
-                <figure>
-                    <img alt="" src="https://ariom.id.au/wp-content/uploads/2024/06/image.webp" />
+                        <cite> ...said no-one ever. </cite>
+                    </blockquote>
                 </figure>
-                <div>
-                    <p>
-                        Lorem ipsum viverra ultricies nulla praesent felis sociosqu interdum, nec suspendisse faucibus suscipit nunc est massa, euismod hac eros
-                        accumsan sed nunc fringilla. Litora urna adipiscing curae primis vivamus pretium aenean curabitur sapien nunc, sollicitudin rutrum sem
-                        nullam aliquet donec ligula justo.
-                    </p>
-                    <p>
-                        Dolor ad aenean lobortis dapibus vel himenaeos, fames potenti sollicitudin massa rhoncus est sodales, lorem sem neque curabitur laoreet.
-                        Ultricies morbi senectus elementum porttitor rutrum tellus blandit ultrices, nibh nisl luctus tristique litora blandit etiam, varius
-                        faucibus sollicitudin a diam class viverra.
-                    </p>
-                    <p>
-                        Bibendum purus praesent morbi ac a dapibus semper nam tempus, vehicula orci imperdiet consequat semper scelerisque et sem magna, proin
-                        vel iaculis fermentum turpis elementum amet molestie.
-                    </p>
-                    <p>
-                        Himenaeos interdum malesuada viverra auctor dictumst fermentum eu mattis, lacinia tempor laoreet arcu dictum porttitor nunc, auctor
-                        rhoncus sollicitudin tempor amet ligula a. Eros conubia aliquam morbi gravida aliquam porttitor suscipit sed eget, maecenas vestibulum
-                        quis diam senectus elit risus litora, mi in eros purus metus primis interdum feugiat.
-                    </p>
-                </div>
-            </div>
-            <div>
-                <div>
-                    <p>
-                        Lorem ipsum viverra ultricies nulla praesent felis sociosqu interdum, nec suspendisse faucibus suscipit nunc est massa, euismod hac eros
-                        accumsan sed nunc fringilla. Litora urna adipiscing curae primis vivamus pretium aenean curabitur sapien nunc, sollicitudin rutrum sem
-                        nullam aliquet donec ligula justo.
-                    </p>
-                    <p>
-                        Dolor ad aenean lobortis dapibus vel himenaeos, fames potenti sollicitudin massa rhoncus est sodales, lorem sem neque curabitur laoreet.
-                        Ultricies morbi senectus elementum porttitor rutrum tellus blandit ultrices, nibh nisl luctus tristique litora blandit etiam, varius
-                        faucibus sollicitudin a diam class viverra.
-                    </p>
-                    <p>
-                        Bibendum purus praesent morbi ac a dapibus semper nam tempus, vehicula orci imperdiet consequat semper scelerisque et sem magna, proin
-                        vel iaculis fermentum turpis elementum amet molestie. Himenaeos interdum malesuada viverra auctor dictumst fermentum eu mattis, lacinia
-                        tempor laoreet arcu dictum porttitor nunc, auctor rhoncus sollicitudin tempor amet ligula a.
-                    </p>
-                    <p>
-                        Eros conubia aliquam morbi gravida aliquam porttitor suscipit sed eget, maecenas vestibulum quis diam senectus elit risus litora, mi in
-                        eros purus metus primis interdum feugiat.
-                    </p>
-                </div>
-                <figure>
-                    <img alt="" src="https://ariom.id.au/wp-content/uploads/2024/06/image.webp" />
-                </figure>
-            </div>
+                <hr />
+                <details>
+                    <summary>Ah, the humble details block...</summary>
+                    <p>Who doesn't love a well used and abused HTML tag that spends most of it existence being styled into something completely unrelated
+                        (I'm looking at you, mega menus) to its original intended purpose, which was for disclosing additional information or content.</p>
+                    <p>Its meant to be a perfectly functional native HTML element that somehow manages to get reinvented with JavaScript on a regular 
+                        basis. Sometimes the browser already does everything we need.</p>
+                </details>
+            </article>
         </section>
     </main>
+
+    <!-- Templates -->
+
+    <template id="swatch-template">
+        <div class="swatch">
+            <div class="swatch-preview"></div>
+            <div class="swatch-name"></div>
+            <div class="swatch-value"></div>
+        </div>
+    </template>
+
+    <template id="swatch-group-template">
+        <div class="swatch-group">
+            <h3 class="swatch-group-heading"></h3>
+            <div class="swatch-grid"></div>
+        </div>
+    </template>
+
+    <template id="type-specimen-template">
+        <div class="specimen">
+            <div class="specimen-meta">
+                <code class="specimen-name"></code>
+                <code class="specimen-value"></code>
+            </div>
+            <div class="specimen-preview">Aa — Design &amp; development</div>
+        </div>
+    </template>
+
+    <template id="weight-specimen-template">
+        <div class="specimen">
+            <div class="specimen-meta">
+                <code class="specimen-name"></code>
+                <code class="specimen-value"></code>
+            </div>
+            <div class="specimen-preview">The quick brown fox jumps over the lazy dog.</div>
+        </div>
+    </template>
 </BaseLayout>

@@ -1,0 +1,97 @@
+---
+import StylerLayout from '../../layouts/StylerLayout.astro'
+---
+<StylerLayout>
+    <section class="styler-section">
+        <h2>Colour palette</h2>
+        <div id="palette-swatches" class="swatch-groups"></div>
+    </section>
+    
+    <section class="styler-section">
+        <h2>Semantic colours</h2>
+        <div id="colour-swatches" class="swatch-groups"></div>
+    </section>
+    
+    <section class="styler-section">
+        <h2>Typography</h2>
+    
+        <div>
+            <h3>Type scale</h3>
+            <div id="type-scale" class="type-scale"></div>
+        </div>
+    
+        <div>
+            <h3>Font weights</h3>
+            <div id="font-weights" class="font-weights"></div>
+        </div>
+    </section>
+
+    <section class="styler-section">
+        <h2>Spacing scale</h2>
+        <div id="spacing-scale"></div>
+    </section>
+
+    <section class="styler-section">
+        <h2>Border radii</h2>
+        <div id="border-radii"></div>
+    </section>
+
+    <!-- Templates -->
+
+    <template id="swatch-template">
+        <div class="swatch">
+            <div class="swatch-preview"></div>
+            <div class="swatch-name"></div>
+            <div class="swatch-value"></div>
+        </div>
+    </template>
+    
+    <template id="swatch-group-template">
+        <div class="swatch-group">
+            <h3 class="swatch-group-heading"></h3>
+            <div class="swatch-grid"></div>
+        </div>
+    </template>
+    
+    <template id="type-specimen-template">
+        <div class="specimen">
+            <div class="specimen-meta">
+                <code class="specimen-name"></code>
+                <code class="specimen-value"></code>
+            </div>
+            <div class="specimen-preview">Aa — Design &amp; development</div>
+        </div>
+    </template>
+    
+    <template id="weight-specimen-template">
+        <div class="specimen">
+            <div class="specimen-meta">
+                <code class="specimen-name"></code>
+                <code class="specimen-value"></code>
+            </div>
+            <div class="specimen-preview">The quick brown fox jumps over the lazy dog.</div>
+        </div>
+    </template>
+
+    <template id="spacing-specimen-template">
+        <div class="specimen spacing-specimen">
+            <div class="specimen-preview"></div>
+            <div class="specimen-meta">
+                <code class="specimen-name"></code>
+                <span class="specimen-value"></span>
+            </div>
+        </div>
+    </template>
+
+    <template id="radius-specimen-template">
+        <div class="specimen radius-specimen">
+            <div class="specimen-preview"></div>
+            <div class="specimen-meta">
+                <code class="specimen-name"></code>
+                <span class="specimen-value"></span>
+            </div>
+        </div>
+    </template>
+</StylerLayout>
+
+<script src="../../scripts/styler.ts"></script>

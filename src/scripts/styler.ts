@@ -4,6 +4,8 @@ renderSwatches("--palette-", "#palette-swatches");
 renderSwatches("--colour-", "#colour-swatches");
 renderSection('--font-size-', '#type-scale', '#type-specimen-template', 'font-size');
 renderSection('--font-weight-', '#font-weights', '#weight-specimen-template', 'font-weight');
+renderSection('--space-', '#spacing-scale', '#spacing-specimen-template', 'width');
+renderSection('--radius-', '#border-radii', '#radius-specimen-template', 'border-radius');
 
 function getTokens(prefix: string) {
     const styles = getComputedStyle(document.documentElement);

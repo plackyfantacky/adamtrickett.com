@@ -1,0 +1,21 @@
+---
+const navigation = [
+    { label: 'Design tokens', url: '/styler/' },
+    { label: 'HTML elements', url: '/styler/elements/' },
+    { label: 'Forms', url: '/styler/forms/' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<nav class="styler-navigation" aria-label="Style guide navigation">
+    <ul class="styler-nav-list">
+        {navigation.map(({ label, url }) => (
+            <li class="styler-nav-item">
+                <a class="styler-nav-link" href={url} aria-current={currentPath === url ? 'page' : undefined}>
+                    {label}
+                </a>
+            </li>
+        ))}
+    </ul>
+</nav>

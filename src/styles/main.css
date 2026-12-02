@@ -1,8 +1,8 @@
 @import "./fonts.css";
 @import "./_tokens.css";
-
 @import "./_reset.css";
 @import "./_typography.css";
+@import "./_forms.css";
 
 /* 
  * Global document styles

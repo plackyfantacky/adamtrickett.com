@@ -36,6 +36,10 @@
     --palette-silver-lining: #B8B0A4;
     --palette-cotton-field: #F2EEE8;
 
+    /* @group Feedback colours */
+    --palette-error-red: #F87171;
+    --palette-success-green: #86D993;
+
     /*
     * Active site colours
     */
@@ -75,6 +79,11 @@
     --colour-forms-background: var(--palette-nero);
     --colour-forms-border: var(--palette-dim-gray);
     --colour-forms-text: var(--palette-cotton-field);
+
+    /* @group Feedback */
+
+    --colour-feedback-error: var(--palette-error-red);
+    --colour-feedback-success: var(--palette-success-green);
 
     /*
      * Typography

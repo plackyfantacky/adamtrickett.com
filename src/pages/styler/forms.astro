@@ -1,0 +1,274 @@
+---
+import StylerLayout from "../../layouts/StylerLayout.astro";
+---
+
+<StylerLayout title="Forms" description="Interactive elements, form controls and interaction states.">
+    <section class="styler-section">
+        <h2>Buttons</h2>
+
+        <!-- prettier-ignore -->
+        <div class="button-specimens">
+            <button type="button" class="button">Default button</button>
+            <button type="button" class="button button-primary">Primary button</button>
+            <button type="button" class="button button-secondary">Secondary button</button>
+            <button type="button" class="button" disabled>Disabled button</button>
+        </div>
+
+        <h3>Button sizes</h3>
+
+        <div class="button-specimens">
+            <button type="button" class="button button-primary button-small">Small button</button>
+            <button type="button" class="button button-primary">Default button</button>
+            <button type="button" class="button button-primary button-large">Large button</button>
+        </div>
+
+        <h3>Full-width buttons</h3>
+
+        <div class="form-specimens">
+            <button type="button" class="button button-primary button-block">Primary action</button>
+            <button type="button" class="button button-secondary button-block">Secondary action</button>
+        </div>
+
+        <h3>Anchor buttons</h3>
+
+        <div class="button-specimens">
+            <a href="/styler/" class="button button-primary">Design tokens</a>
+            <a href="/styler/elements/" class="button button-secondary">HTML elements</a>
+        </div>
+
+        <h3>Buttons with icons</h3>
+
+        <div class="button-specimens">
+            <button type="button" class="button button-primary">
+                Explore my work
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14 M12 5l7 7-7 7" />
+                </svg>
+            </button>
+
+            <button type="button" class="button button-secondary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m2 6 10 7 10-7" />
+                </svg>
+                Contact me
+            </button>
+        </div>
+
+        <h3>Icon-only buttons</h3>
+
+        <div class="button-specimens">
+            <button type="button" class="button button-icon" aria-label="Open menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 6h16 M4 12h16 M4 18h16" />
+                </svg>
+            </button>
+
+            <button type="button" class="button button-icon" aria-label="Close menu">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="m6 6 12 12 M18 6 6 18" />
+                </svg>
+            </button>
+        </div>
+    </section>
+
+    <section class="styler-section">
+        <h2>Form controls</h2>
+
+        <div class="form-specimens">
+            <div class="field">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" placeholder="Your name" />
+            </div>
+
+            <div class="field">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" />
+                <small class="field-description">I'll only use this to respond to your enquiry.</small>
+            </div>
+
+            <div class="field">
+                <label for="subject">Subject</label>
+                <select id="subject" name="subject">
+                    <option value="">Select a subject</option>
+                    <option value="development">Web development</option>
+                    <option value="design">Design and implementation</option>
+                    <option value="other">Something else</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="5" placeholder="Tell me about your project"></textarea>
+            </div>
+
+            <div class="field">
+                <label for="disabled">Disabled field</label>
+                <input type="text" id="disabled" value="Unavailable" disabled />
+            </div>
+        </div>
+    </section>
+
+    <section class="styler-section">
+        <h2>Validation states</h2>
+
+        <div class="form-specimens">
+            <div class="field">
+                <label for="required-name">
+                    Name{" "}
+                    <span class="field-required" aria-hidden="true">
+                        *
+                    </span>
+                </label>
+                <input type="text" id="required-name" required />
+            </div>
+
+            <div class="field">
+                <label for="invalid-email">Email address</label>
+                <input type="email" id="invalid-email" value="not-an-email" aria-invalid="true" aria-describedby="email-error" />
+                <small class="field-error" id="email-error">
+                    Please enter a valid email address.
+                </small>
+            </div>
+
+            <div class="field">
+                <label for="valid-email">Email address</label>
+                <input type="email" id="valid-email" value="hello@example.com" class="is-valid" aria-describedby="email-success" />
+                <small class="field-success" id="email-success">
+                    Email address is valid.
+                </small>
+            </div>
+        </div>
+    </section>
+
+    <section class="styler-section">
+        <h2>Checkboxes and radio buttons</h2>
+
+        <div class="form-specimens">
+            <fieldset>
+                <legend>Project requirements</legend>
+
+                <label class="field-choice">
+                    <input type="checkbox" name="requirements" value="design" checked />
+                    Design and implementation
+                </label>
+
+                <label class="field-choice">
+                    <input type="checkbox" name="requirements" value="development" />
+                    Custom development
+                </label>
+
+                <label class="field-choice">
+                    <input type="checkbox" name="requirements" value="maintenance" />
+                    Ongoing maintenance
+                </label>
+
+                <label class="field-choice">
+                    <input type="checkbox" disabled />
+                    Unavailable option
+                </label>
+            </fieldset>
+
+            <fieldset>
+                <legend>Preferred contact method</legend>
+
+                <label class="field-choice">
+                    <input type="radio" name="contact" value="email" checked />
+                    Email
+                </label>
+
+                <label class="field-choice">
+                    <input type="radio" name="contact" value="phone" />
+                    Phone
+                </label>
+
+                <label class="field-choice">
+                    <input type="radio" name="contact" value="carrier-pigeon" disabled />
+                    Carrier pigeon
+                </label>
+            </fieldset>
+        </div>
+    </section>
+
+    <section class="styler-section">
+        <h2>Additional form controls</h2>
+
+        <div class="form-specimens">
+            <div class="field">
+                <label for="date">Preferred commencement date</label>
+                <input type="date" id="date" name="date" />
+            </div>
+
+            <div class="field">
+                <label for="time">Preferred contact time</label>
+                <input type="time" id="time" name="time" />
+            </div>
+
+            <div class="field">
+                <label for="budget">Project budget</label>
+                <input type="range" id="budget" name="budget" min="0" max="10000" step="500" value="3500" />
+            </div>
+
+            <div class="field">
+                <label for="attachment">Supporting documents</label>
+                <input type="file" id="attachment" name="attachment" multiple />
+                <small class="field-description">Attach any relevant project documentation.</small>
+            </div>
+
+            <div class="field">
+                <label for="disabled-attachment">Disabled file input</label>
+                <input type="file" id="disabled-attachment" disabled />
+            </div>
+        </div>
+    </section>
+
+    <section class="styler-section">
+        <h2>Form layout</h2>
+
+        <form class="form">
+            <div class="field-row">
+                <div class="field">
+                    <label for="example-first-name">First name</label>
+                    <input type="text" id="example-first-name" name="first-name" />
+                </div>
+
+                <div class="field">
+                    <label for="example-last-name">Last name</label>
+                    <input type="text" id="example-last-name" name="last-name" />
+                </div>
+            </div>
+
+            <div class="field-row">
+                <div class="field">
+                    <label for="example-email">Email address</label>
+                    <input type="email" id="example-email" name="email" />
+                </div>
+
+                <div class="field">
+                    <label for="example-phone">Phone number</label>
+                    <input type="tel" id="example-phone" name="phone" />
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="example-subject">Subject</label>
+                <input type="text" id="example-subject" name="subject" />
+            </div>
+
+            <div class="field">
+                <label for="example-message">Message</label>
+                <textarea id="example-message" name="message" rows="5"></textarea>
+            </div>
+
+            <label class="field-choice">
+                <input type="checkbox" name="copy" />
+                Send me a copy of this enquiry
+            </label>
+
+            <div class="form-actions">
+                <button type="button" class="button button-primary">Send enquiry</button>
+                <button type="reset" class="button">Reset form</button>
+            </div>
+        </form>
+    </section>
+</StylerLayout>

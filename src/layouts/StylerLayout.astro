@@ -1,0 +1,30 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import StylerNavigation from '../components/styler/StylerNavigation.astro';
+import '../styles/styler.css';
+
+interface Props {
+    title?: string;
+    description?: string;
+}
+
+const {
+    title,
+    description = 'A reference for design tokens, typography and interface components.'
+} = Astro.props;
+
+const pageTitle = title ? `Style Guide — ${title}` : 'Style Guide';
+---
+
+<BaseLayout title={pageTitle}>
+    <main class="container styler">
+        <header class="styler-header">
+            <h1>Style Guide</h1>
+            <p>{description}</p>
+        </header>
+
+        <StylerNavigation />
+
+        <slot />
+    </main>
+</BaseLayout>

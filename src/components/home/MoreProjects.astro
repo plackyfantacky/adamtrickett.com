@@ -31,7 +31,7 @@ const projects = items.map((id: any) => {
     <div class="home-more-projects__items">
         {projects.map((project: any) => (
             <article class="home-more-projects__item">
-                {project.data.thumbnail && <Image src={project.data.thumbnail} alt="" width={600} format="webp" />}
+                {project.data.thumbnail && <Image src={project.data.thumbnail} alt="" width={1200} format="webp" quality={85} />}
                 <h3>{project.data.title}</h3>
             </article>
         ))}

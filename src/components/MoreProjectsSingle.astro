@@ -1,0 +1,88 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Image } from "astro:assets";
+
+interface Props {
+    entry: CollectionEntry<"more-projects">;
+}
+
+const { entry } = Astro.props;
+const { title, images } = entry.data;
+---
+
+<style>
+    .more-project {
+        margin: 0;
+    }
+
+    .more-project-images {
+        display: grid;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+    }
+
+    .more-project-images img {
+        grid-area: 1 / 1;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0;
+    }
+
+    .more-project-images img:first-child {
+        opacity: 1;
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        .more-project:hover .more-project-images img:nth-child(2) {
+            animation: preview-secondary 9s infinite;
+        }
+
+        .more-project:hover .more-project-images img:nth-child(3) {
+            animation: preview-tertiary 9s infinite;
+        }
+    }
+
+    @keyframes preview-secondary {
+        0%,
+        22.222% {
+            opacity: 0;
+        }
+
+        33.333%,
+        66.667% {
+            opacity: 1;
+        }
+
+        77.778%,
+        100% {
+            opacity: 0;
+        }
+    }
+
+    @keyframes preview-tertiary {
+        0%,
+        55.556% {
+            opacity: 0;
+        }
+
+        66.667%,
+        88.889% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 0;
+        }
+    }
+</style>
+
+<figure class="more-project">
+    <div class="more-project-images">
+        {images.map((image, index) => (
+            <Image src={image} alt={index === 0 ? title : ""} />
+        ))}
+    </div>
+    <figcaption>{title}</figcaption>
+</figure>

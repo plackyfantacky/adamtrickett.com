@@ -1,7 +1,6 @@
 ---
 import { render, getCollection } from "astro:content";
-
-import { Image } from "astro:assets";
+import MoreProjectsSingle from "../MoreProjectsSingle.astro";
 
 const { entry } = Astro.props;
 const { Content } = await render(entry);
@@ -20,6 +19,14 @@ const projects = items.map((id: any) => {
     return projectEntry;
 });
 ---
+<style>
+    .more-projects-list {
+        display: flex;
+        gap: 1.5rem;
+        overflow-x: auto;
+    }
+</style>
+
 
 <section class="home-section home-more-projects" aria-labelledby="home-more-projects-title">
     {label && <p>{label}</p>}
@@ -28,12 +35,9 @@ const projects = items.map((id: any) => {
 
     <Content />
 
-    <div class="home-more-projects__items">
+    <div class="more-projects-list">
         {projects.map((project: any) => (
-            <article class="home-more-projects__item">
-                {project.data.thumbnail && <Image src={project.data.thumbnail} alt="" width={1200} format="webp" quality={85} />}
-                <h3>{project.data.title}</h3>
-            </article>
+            <MoreProjectsSingle entry={project} />
         ))}
     </div>
 </section>

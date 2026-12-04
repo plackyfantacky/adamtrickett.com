@@ -66,10 +66,9 @@ const moreProjects = defineCollection({
     schema: ({ image }) => z.object({
         title: z.string(),
         url: z.httpUrl().optional(),
-        studio_agency: z.string().optional(),
+        agency: z.string().optional(),
         year: z.union([z.string(), z.number()]).optional(),
-        thumbnail: image().optional(),
-        image: z.string().optional(),
+        images: z.array(image()).default([]),
     })
 });
 

@@ -1,0 +1,14 @@
+---
+interface Props {
+    sections: Record<string, string>;
+}
+
+const { sections } = Astro.props;
+---
+
+<section id="intro" set:html={sections.intro} />
+<section id="brief" set:html={sections.brief} />
+<section id="challenge" set:html={sections.challenge} />
+<section id="build" set:html={sections.build} />
+<section id="outcome" set:html={sections.outcome} />
+<section id="contributions" set:html={sections.contributions} />

@@ -43,18 +43,15 @@ const caseStudies = defineCollection({
         base: './content/case-studies',
         pattern: '**/*.{md,mdx}'
     }),
-    schema: z.object({
+    schema: ({ image }) => z.object({
         title: z.string(),
+        description: z.string().optional(),
         client: z.string().optional(),
         studio_agency: z.string().optional(),
         url: z.httpUrl().optional(),
         year: z.union([z.string(), z.number()]).optional(),
         role: z.array(z.string()).optional(),
-
-        preview: z.object({
-            description: z.string(),
-            image: z.string().optional(),
-        }).optional()
+        images: z.array(image()).default([]),
     }),
 });
 

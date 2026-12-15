@@ -1,6 +1,9 @@
 ---
+import type { AstroInstance } from 'astro';
+
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { renderMarkdownSections } from '../../utils/markdownSections';
 
 export async function getStaticPaths() {
     const caseStudies = await getCollection('case-studies');
@@ -13,9 +16,21 @@ export async function getStaticPaths() {
 
 const { caseStudy } = Astro.props;
 const { Content } = await render(caseStudy);
+
+const compositions = import.meta.glob<AstroInstance | undefined>(
+    '../../components/case-studies/*.astro',
+    { eager: true }
+);
+
+const compositionPath = `../../components/case-studies/${caseStudy.id}.astro`;
+const Composition = compositions[compositionPath]?.default;
+
+const sections = Composition
+    ? renderMarkdownSections(caseStudy.body ?? '')
+    : {};
 ---
 
-<BaseLayout title={caseStudy.data.title} description={caseStudy.data.preview?.description}>
+<BaseLayout title={caseStudy.data.title} description={caseStudy.data.description}>
     <main>
         <p><a href="/">Back home</a></p>
         <article>
@@ -63,7 +78,10 @@ const { Content } = await render(caseStudy);
                     )}
                 </dl>
             </header>
-            <Content />
+            {Composition
+    ? <Composition sections={sections} />
+    : <Content />
+}
         </article>
     </main>
 </BaseLayout>

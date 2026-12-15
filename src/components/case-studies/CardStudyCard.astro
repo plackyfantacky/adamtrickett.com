@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+    entry: CollectionEntry<'case-studies'>;
+}
+
+const { entry } = Astro.props;
+const { title, preview } = entry.data;
+---
+
+<article class="case-study-card">
+    {preview?.image && (
+        <img src={preview.image} alt="" />
+    )}
+
+    <h3>{title}</h3>
+
+    {preview?.description && (
+        <p>{preview.description}</p>
+    )}
+
+    <a href={`/case-studies/${entry.id}/`}>View case study</a>
+</article>

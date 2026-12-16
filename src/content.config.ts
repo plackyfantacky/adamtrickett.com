@@ -51,7 +51,14 @@ const caseStudies = defineCollection({
         url: z.httpUrl().optional(),
         year: z.union([z.string(), z.number()]).optional(),
         role: z.array(z.string()).optional(),
-        images: z.array(image()).default([]),
+        images: z.record(
+            z.string(),
+            z.object({
+                src: image(),
+                alt: z.string(),
+                caption: z.string().optional()
+            })
+        ).default({}),
     }),
 });
 

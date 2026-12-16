@@ -9,6 +9,8 @@
     ],
     "settings": {
         "folder-color.pathColors": [],
-        "liveServer.settings.multiRootWorkspaceName": "portfolio-content"
+        "liveServer.settings.multiRootWorkspaceName": "portfolio-content",
+        "frontMatter.framework.id": "astro",
+        "frontMatter.preview.host": "http://localhost:4321"
     }
 }

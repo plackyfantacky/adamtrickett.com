@@ -135,6 +135,7 @@
     --space-page: clamp(1.25rem, 4vw, 4rem);
     --content-width: 76rem;
     --reading-width: 48rem;
+    --showcase-width: 112rem;
 
     /*
      * Shape and depth

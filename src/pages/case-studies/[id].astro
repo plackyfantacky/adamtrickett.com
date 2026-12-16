@@ -31,57 +31,59 @@ const sections = Composition
 ---
 
 <BaseLayout title={caseStudy.data.title} description={caseStudy.data.description}>
-    <main>
-        <p><a href="/">Back home</a></p>
+    <main class="case-study">
+        <p class="case-study__back container">
+            <a href="/">Back home</a>
+        </p>
         <article>
-            <header>
+            <header class="case-study__header container">
                 <p>Case Study</p>
                 <h1>{caseStudy.data.title}</h1>
-                <dl>
+                <dl class="case-study__metadata">
                     {caseStudy.data.client && (
-                        <>
+                        <div>
                             <dt>Client</dt>
                             <dd>{caseStudy.data.client}</dd>
-                        </>
+                        </div>
                     )}
     
                     {caseStudy.data.studio_agency && (
-                        <>
+                        <div>
                             <dt>Studio / Agency</dt>
                             <dd>{caseStudy.data.studio_agency}</dd>
-                        </>
+                        </div>
                     )}
     
                     {caseStudy.data.year && (
-                        <>
+                        <div>
                             <dt>Year</dt>
                             <dd>{caseStudy.data.year}</dd>
-                        </>
+                        </div>
                     )}
     
                     {caseStudy.data.role && (
-                        <>
+                        <div>
                             <dt>Role</dt>
                             <dd>{caseStudy.data.role.join(', ')}</dd>
-                        </>
+                        </div>
                     )}
                     
                     {caseStudy.data.url && (
-                        <>
+                        <div>
                             <dt>Website</dt>
                             <dd>
                                 <a href={caseStudy.data.url}>
                                     {caseStudy.data.url}
                                 </a>
                             </dd>
-                        </>
+                        </div>
                     )}
                 </dl>
             </header>
             {Composition
-    ? <Composition sections={sections} />
-    : <Content />
-}
+                ? <Composition sections={sections} images={caseStudy.data.images} />
+                : <Content />
+            }
         </article>
     </main>
 </BaseLayout>

@@ -1,14 +1,144 @@
 ---
+import type { CollectionEntry } from "astro:content";
+
 interface Props {
     sections: Record<string, string>;
+    images: CollectionEntry<"case-studies">["data"]["images"];
 }
 
-const { sections } = Astro.props;
+import { Image } from "astro:assets";
+
+const { sections, images } = Astro.props;
 ---
 
-<section id="intro" set:html={sections.intro} />
-<section id="brief" set:html={sections.brief} />
-<section id="challenge" set:html={sections.challenge} />
-<section id="build" set:html={sections.build} />
-<section id="outcome" set:html={sections.outcome} />
-<section id="contributions" set:html={sections.contributions} />
+<style>
+    .case-study__composition {
+        display: grid;
+        gap: var(--space-lg);
+
+        .intro-composition {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-lg);
+        }
+
+        .brief-composition,
+        .challenge-composition {
+            display: grid;
+            
+            > * {
+                min-width: 0;
+            }
+
+            img {
+                display: block;
+                width: 100%;
+                height: auto;
+            }
+        }
+
+        .brief-composition {
+            align-items: center;
+            gap: var(--space-lg);
+        }
+
+        .challenge-composition {
+            grid-template-columns: minmax(0, 1fr);
+            gap: var(--space-md);
+            
+
+            .responsive-comparison {
+                display: grid;
+                grid-row:2;
+                grid-template-columns: minmax(0, 4.6fr) minmax(0, 2fr) minmax(0, 1fr);
+                gap: var(--space-sm);
+
+                figure {
+                    margin: 0;
+                }
+
+                figcaption {
+                    margin-bottom: var(--space-xs);
+                }
+            }
+        }
+
+        .build-composition {
+            display: grid;
+            gap: var(--space-md);
+
+            .map-showcase {
+                display: grid;
+                grid-template-columns: repeat(16, minmax(0, 1fr));
+                align-items: center;
+                width: 85%;
+                margin-inline: auto;
+
+                img {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                    grid-row: 1;
+                }
+
+                #map-desktop {
+                    grid-column: 1 / 15;
+                }
+
+                #map-mobile {
+                    grid-column: 13 / 17;
+                    z-index: 1;
+                    filter: drop-shadow(0 0 1.5rem rgb(0 0 0 / 0.4));
+                    width:80%;
+                    justify-self: end;
+                }
+            }
+        }
+
+        @media (min-width: 64rem) {
+            .brief-composition {
+                grid-template-columns: 2fr 3fr;
+            }
+        }   
+    }
+</style>
+<div class="case-study__composition container">
+    <div class="intro-composition">
+        <figure>
+            <Image id="celsius-homepage" src={images.preview.src} alt="Celsius Living Piara Waters website homepage" />
+        </figure>
+        <section id="intro" set:html={sections.intro} />
+    </div>
+    <div class="brief-composition">
+        <section id="brief" set:html={sections.brief} />
+        <figure>
+            <Image id="masterplan" {...images.masterplan} />
+        </figure>
+    </div>
+    <div class="challenge-composition">
+        <section id="challenge" set:html={sections.challenge} />
+        <div class="responsive-comparison">
+            <figure>
+                <figcaption>Desktop</figcaption>
+                <Image id="about_desktop" {...images.about_desktop} />
+            </figure>
+            <figure>
+                <figcaption>Tablet</figcaption>
+                <Image id="about_tablet" {...images.about_tablet} />
+            </figure>
+            <figure>
+                <figcaption>Mobile</figcaption>
+                <Image id="about_mobile" {...images.about_mobile} />
+            </figure>
+        </div>
+    </div>
+    <div class="build-composition">
+        <section id="build" set:html={sections.build} />
+        <div class="map-showcase">
+            <Image id="map-desktop" {...images.map_desktop} />
+            <Image id="map-mobile" {...images.map_mobile} />
+        </div>
+    </div>
+    <section id="outcome" set:html={sections.outcome} />
+    <section id="contributions" set:html={sections.contributions} />
+</div>

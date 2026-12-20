@@ -99,18 +99,32 @@
     --font-weight-semibold: 600;
     --font-weight-heading: 700;
     
-    --font-size-h1: clamp(2.35rem, 4.5vw, 2.986rem);
-    --font-size-h2: clamp(2.05rem, 3.7vw, 2.488rem);
-    --font-size-h3: clamp(1.75rem, 3vw, 2.074rem);
-    --font-size-h4: clamp(1.5rem, 2.4vw, 1.728rem);
-    --font-size-h5: clamp(1.25rem, 2vw, 1.44rem);
-    --font-size-h6: clamp(1.1rem, 1.6vw, 1.2rem);
+    /* Text scaling */
     
-    --font-size-body: 1rem;
-    --font-size-small: 0.833rem;
-    --font-size-tiny: 0.694rem;
+    --text-xs: 0.875rem;
+    --text-base: clamp(1rem, 0.954rem + 0.1905vw, 1.125rem);
+    --text-md: clamp(1.125rem, 1.079rem + 0.1905vw, 1.25rem);
+    --text-lg: clamp(1.25rem, 1.157rem + 0.381vw, 1.5rem);
+    --text-xl: clamp(1.5rem, 1.314rem + 0.762vw, 2rem);
+    --text-2xl: clamp(1.75rem, 1.286rem + 1.905vw, 3rem);
+    --text-3xl: clamp(2.25rem, 1.6rem + 2.667vw, 4rem);
+    --text-display: clamp(3rem, 1.7rem + 5.333vw, 6.5rem);
+
+    /* Semantic font sizes */
+
+    --font-size-body: var(--text-base);
+    --font-size-small: var(--text-xs);
     
-    --font-size-display: clamp(3rem, 10vw, 6.5rem);
+    --font-size-h1: var(--text-3xl);
+    --font-size-h2: var(--text-2xl);
+    --font-size-h3: var(--text-xl);
+    --font-size-h4: var(--text-lg);
+    --font-size-h5: var(--text-md);
+    --font-size-h6: var(--text-base);
+    
+    --font-size-display: var(--text-display);
+
+    /* Leading/Tracking */
 
     --line-height-body: 1.6;
     --line-height-heading: 1.1;
